@@ -30,4 +30,21 @@ class Trie:
                 return False
             node = node.children[char]
         return True
-        
+    
+    def _collect_words(self, prefix: str) -> list[str]:
+        node = self.root
+        for char in prefix:
+            if char not in node.children:
+                return []
+            node = node.children[char]
+        return collect_words(node, prefix)
+
+
+def collect_words(node: TrieNode, prefix: str) -> list[str]:
+    words = []
+    if node.is_end:
+        words.append(prefix)
+    for char, child in node.children.items():
+        words.extend(collect_words(child, prefix + char))
+    return words
+    
