@@ -39,10 +39,28 @@ class Trie:
             node = node.children[char]
         return collect_words(node, prefix)
     
-    def autocomplete(self, prefix: str, k: int = 3) -> list[str]:
+    def autocomplete(self, prefix: str, k: int = -1) -> list[str]:
         palavras = self._collect_words(prefix)
         palavras.sort()
         return palavras[:k]
+    
+    def autocorrect(self, word: str) -> str:
+        if self.search(word):
+            return word
+
+        node = self.root
+        prefix = ""
+        for char in word:
+            if char not in node.children:
+                break
+            node = node.children[char]
+            prefix += char
+
+        candidatos = collect_words(node, prefix)
+        if not candidatos:
+            return ""
+        candidatos.sort()
+        return candidatos[0]
 
 
 def collect_words(node: TrieNode, prefix: str) -> list[str]:
