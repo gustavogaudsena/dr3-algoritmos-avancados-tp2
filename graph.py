@@ -18,6 +18,15 @@ class GraphAdjList:
         for vertice, adjacentes in self.lista_adjacencias.items():
             print(f"{vertice}: {adjacentes}")
 
+    def to_mermaid(self, directed=False):
+        seta = "-->" if directed else "---"
+        linhas = ["graph TD"]
+        for u, vizinhos in self.lista_adjacencias.items():
+            for v in vizinhos:
+                if directed or u < v:
+                    linhas.append(f"    {u} {seta} {v}")
+        return "\n".join(linhas)
+
 
 class GraphAdjMatrix:
     def __init__(self, num_vertices):
