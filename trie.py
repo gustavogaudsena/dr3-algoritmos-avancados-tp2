@@ -38,6 +38,11 @@ class Trie:
                 return []
             node = node.children[char]
         return collect_words(node, prefix)
+    
+    def autocomplete(self, prefix: str, k: int = 3) -> list[str]:
+        palavras = self._collect_words(prefix)
+        palavras.sort()
+        return palavras[:k]
 
 
 def collect_words(node: TrieNode, prefix: str) -> list[str]:
