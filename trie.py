@@ -22,4 +22,12 @@ class Trie:
                 return False
             node = node.children[char]
         return node.is_end
+
+    def starts_with(self, prefix: str) -> bool:
+        node = self.root
+        for char in prefix:
+            if char not in node.children:
+                return False
+            node = node.children[char]
+        return True
         
